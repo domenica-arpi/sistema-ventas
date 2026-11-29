@@ -18,6 +18,14 @@ def create_app(variante=None):
         from app.features import reportes
         app.register_blueprint(reportes.bp)
 
+    if config.get("descuentos"):
+        from app.features import descuentos
+        app.register_blueprint(descuentos.bp)
+
+    if config.get("exportacion"):
+        from app.features import exportacion
+        app.register_blueprint(exportacion.bp)
+
     @app.route("/")
     def inicio():
         return jsonify({"mensaje": "Sistema de ventas activo", "variante": config["nombre"]})
