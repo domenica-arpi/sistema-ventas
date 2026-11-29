@@ -1,0 +1,6 @@
+{
+  "nombre": "premium",
+  "reportes": true,
+  "descuentos": true,
+  "exportacion": true
+}
