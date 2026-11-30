@@ -18,6 +18,8 @@ jobs:
           python-version: "3.12"
       - name: Instalar dependencias
         run: pip install -r requirements.txt
+      - name: Validar configuracion de variantes
+        run: python scripts/validate_config.py
       - name: Ejecutar pruebas
         run: python -m pytest -v
       - name: Empaquetar software
