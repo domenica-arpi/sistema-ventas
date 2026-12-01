@@ -8,8 +8,9 @@ def create_app(variante=None):
     config = cargar_variante(variante)
     app.config["VARIANTE"] = config
 
-    from app.core import productos, clientes, ventas
+    from app.core import auth, productos, clientes, ventas  # <- agregado "auth"
 
+    app.register_blueprint(auth.bp)  # <- línea nueva
     app.register_blueprint(productos.bp)
     app.register_blueprint(clientes.bp)
     app.register_blueprint(ventas.bp)
